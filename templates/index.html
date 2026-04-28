@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Future Trace AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="grid-bg"></div>
+    <div class="page-shell">
+        <header class="hero">
+            <div>
+                <p class="eyebrow">Predictive Cybersecurity for Pre-Exposure Risk Analysis</p>
+                <h1>Future Trace AI</h1>
+                <p class="hero-copy">
+                    Simulate how exposed data could be weaponized before it is shared. Paste a message,
+                    inspect the attacker viewpoint, and generate a safer version instantly.
+                </p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 12px; align-items: stretch;">
+                <a
+                    href="{{ url_for('logout') }}"
+                    style="align-self: flex-end; text-decoration: none; padding: 10px 16px; border-radius: 12px; border: 1px solid rgba(255, 53, 94, 0.28); background: rgba(25, 9, 13, 0.82); color: #edf6ef; font-family: 'Orbitron', sans-serif; font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase;"
+                >
+                    Logout
+                </a>
+                <div class="status-card pulse">
+                    <span class="status-label">System Status</span>
+                    <strong>Threat Forecasting Active</strong>
+                    <span class="status-dot"></span>
+                </div>
+            </div>
+        </header>
+
+        <main class="dashboard">
+            <section class="panel input-panel glass">
+                <div class="panel-heading">
+                    <h2>Exposure Input</h2>
+                    <p>Paste any bio, message, or profile snippet to preview downstream risk.</p>
+                </div>
+
+                <form id="analyze-form">
+                    <label for="text-input">User Content</label>
+                    <textarea id="text-input" name="text" rows="9" placeholder="Example: Hi, I'm Riya Sharma from Mumbai. My DOB is 12/08/1999 and you can reach me at +91 98765 43210."></textarea>
+
+                    <div class="field-row">
+                        <div class="field-block">
+                            <label for="image-input">Optional Image Upload</label>
+                            <input id="image-input" name="image" type="file" accept="image/*">
+                            <small>OCR is optional and not enabled in this lightweight demo.</small>
+                        </div>
+                        <div class="what-if-card">
+                            <span>What-if Risk Preview</span>
+                            <strong id="what-if-score">12</strong>
+                            <p id="what-if-text">Add more personal details to see the forecast rise.</p>
+                        </div>
+                    </div>
+
+                    <button id="analyze-btn" type="submit">Analyze Threat Surface</button>
+                    <button id="download-report-btn" type="button" class="secondary-btn" disabled>Download Report</button>
+                </form>
+            </section>
+
+            <section class="panel score-panel glass">
+                <div class="panel-heading">
+                    <h2>Risk Dashboard</h2>
+                    <p>Live risk estimate based on extracted sensitive signals.</p>
+                </div>
+
+                <div class="score-orb">
+                    <span>Risk Score</span>
+                    <strong id="risk-score">0</strong>
+                    <small id="risk-label">Awaiting analysis</small>
+                </div>
+
+                <div class="chart-wrap">
+                    <canvas id="riskChart"></canvas>
+                </div>
+
+                <div class="alert-box">
+                    <h3>Alerts</h3>
+                    <ul id="alerts-list">
+                        <li>Run an analysis to surface attack paths.</li>
+                    </ul>
+                </div>
+
+                <div class="alert-box tips-box">
+                    <h3>Security Tips</h3>
+                    <ul id="tips-list">
+                        <li>Targeted safety tips will appear here after analysis.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="panel glass">
+                <div class="panel-heading">
+                    <h2>Highlighted Exposure View</h2>
+                    <p>Detected sensitive details are marked directly in the submitted text.</p>
+                </div>
+                <div id="highlighted-output" class="highlighted-output">
+                    Highlighted content will appear here after analysis.
+                </div>
+            </section>
+
+            <section class="panel glass">
+                <div class="panel-heading">
+                    <h2>Extracted Data</h2>
+                    <p>Signals an attacker could use to identify or target the user.</p>
+                </div>
+                <div id="extracted-data" class="data-grid">
+                    <div class="data-card"><span>Name</span><strong>None</strong></div>
+                    <div class="data-card"><span>Phone</span><strong>None</strong></div>
+                    <div class="data-card"><span>Date of Birth</span><strong>None</strong></div>
+                    <div class="data-card"><span>Location</span><strong>None</strong></div>
+                </div>
+            </section>
+
+            <section class="panel glass">
+                <div class="panel-heading">
+                    <h2>Attack Timeline</h2>
+                    <p>Human-readable simulation of how the data could be misused.</p>
+                </div>
+                <div id="timeline" class="timeline">
+                    <div class="timeline-item">
+                        <span class="timeline-phase">1. Data Collection</span>
+                        <p>Your simulation will appear here.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel glass">
+                <div class="panel-heading">
+                    <h2>Attacker POV Mode</h2>
+                    <p>See the profile an attacker can assemble from the exposed content.</p>
+                </div>
+                <div id="attacker-view" class="attacker-view">
+                    <div class="attacker-profile">
+                        <p>Threat level: <strong>Unknown</strong></p>
+                    </div>
+                    <ul class="strategy-list">
+                        <li>Analyze content to populate the attacker profile.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="panel safe-panel glass">
+                <div class="panel-heading">
+                    <h2>Safe Version Generator</h2>
+                    <p>A cleaner version you can share with lower identity exposure.</p>
+                </div>
+                <div id="safe-version" class="safe-version">
+                    Safe rewrite will appear here after analysis.
+                </div>
+                <div id="image-notice" class="image-notice"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
